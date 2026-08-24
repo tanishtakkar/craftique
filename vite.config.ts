@@ -3,6 +3,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/craftique/',
     appType: 'mpa' as const,
     resolve: {
       alias: {
