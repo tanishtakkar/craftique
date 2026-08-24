@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - CRAFTIQUE</title>
+  <meta name="description" content="Access your CRAFTIQUE workspace as a homeowner, builder, or construction professional." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arch: {
+              primary: '#121518',
+              secondary: '#171b20',
+              card: '#20252b',
+              'card-hover': '#282e36',
+              accent: '#c8a46a',
+              'accent-light': '#e0c08a',
+              'text-primary': '#f1ede5',
+              'text-muted': '#a9a7a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-[#121518] text-[#f1ede5] antialiased min-h-screen flex flex-col selection:bg-[#c8a46a] selection:text-[#121518] relative overflow-x-hidden">
+
+  <div class="grid-pattern-dark fixed inset-0 pointer-events-none z-0 opacity-30"></div>
+
+  <header id="login-header" class="relative z-30 w-full border-b border-white/10 bg-[#121518]/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-4 shrink-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <a href="index.html" id="login-brand-logo" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl border border-[#c8a46a]/60 bg-[#c8a46a]/10 flex items-center justify-center transition-all group-hover:border-[#c8a46a] group-hover:scale-105">
+          <div class="w-3.5 h-3.5 border-2 border-[#c8a46a] geo-diamond"></div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-editorial text-lg sm:text-xl font-bold tracking-widest text-[#f1ede5] uppercase leading-none">
+            CRAFTIQUE
+          </span>
+          <span class="text-[8.5px] font-mono tracking-[0.25em] text-[#c8a46a] uppercase mt-1">
+            CONSTRUCTION PLATFORM
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 lg:gap-8 text-[11px] font-semibold tracking-[0.2em] uppercase font-mono">
+        <a href="index.html" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">Home</a>
+        <a href="explore.html" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">Explore</a>
+        <a href="about.html" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">About</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" id="btn-back-home" class="hidden md:inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">
+          <span class="text-[#c8a46a]">←</span>
+          <span>Back to Home</span>
+        </a>
+        <a href="signup.html" class="btn-arch-outline text-xs px-4 py-2 rounded-full font-mono">
+          Register
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-stretch relative z-10 w-full">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-5rem)]">
+
+      <section id="login-hero-visual" class="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] lg:min-h-full bg-[#171b20] flex flex-col justify-between p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+
+        <div class="absolute inset-0 z-0 pointer-events-none">
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+            alt="Modern Architectural Engineering"
+            class="w-full h-full object-cover object-center filter grayscale contrast-125 brightness-90 transform scale-105 transition-transform duration-1000"
+          />
+
+          <div class="absolute inset-0 bg-gradient-to-t from-[#121518] via-[#121518]/85 to-[#171b20]/75 mix-blend-multiply"></div>
+          <div class="absolute inset-0 bg-[#121518]/50"></div>
+          <div class="absolute inset-0 bg-radial-gradient from-transparent via-[#121518]/60 to-[#121518]/95"></div>
+        </div>
+
+        <div class="absolute top-0 right-0 w-64 h-64 border-l border-b border-[#c8a46a]/15 pointer-events-none hidden lg:block"></div>
+        <div class="absolute bottom-12 right-12 w-32 h-32 border-t border-l border-white/10 pointer-events-none hidden lg:block"></div>
+        <div class="absolute top-1/3 left-0 w-24 h-px bg-gradient-to-r from-[#c8a46a]/40 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-2">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121518]/80 backdrop-blur-md border border-[#c8a46a]/40 text-[#c8a46a] text-[10px] font-mono font-bold uppercase tracking-[0.25em]">
+            <div class="w-1.5 h-1.5 border border-[#c8a46a] geo-diamond"></div>
+            <span>CRAFTIQUE</span>
+            <span class="text-white/40">•</span>
+            <span class="text-[#f1ede5]/90">CONSTRUCTION PLATFORM</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 my-auto py-8 sm:py-12 max-w-xl space-y-6">
+          <div class="space-y-3">
+            <span class="text-[10px] font-mono text-[#c8a46a] uppercase tracking-[0.3em] font-bold block">
+              EST. 2026 • ARCHITECTURAL NETWORK
+            </span>
+
+            <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#f1ede5] leading-[1.05]">
+              BUILD WITH<br />
+              <span class="text-[#c8a46a] italic">CONFIDENCE.</span>
+            </h2>
+          </div>
+
+          <p class="text-xs sm:text-sm lg:text-base text-[#a9a7a1] font-light leading-relaxed max-w-lg">
+            A connected workspace for homeowners, builders, and construction professionals.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 max-w-md text-[10px] font-mono text-[#a9a7a1]">
+            <div class="space-y-1">
+              <span class="text-[#c8a46a] block font-bold">01 / HOME</span>
+              <span class="text-[#f1ede5]/90 text-[11px]">Direct Requests</span>
+            </div>
+            <div class="space-y-1 border-l border-white/10 pl-3">
+              <span class="text-[#c8a46a] block font-bold">02 / BUILDER</span>
+              <span class="text-[#f1ede5]/90 text-[11px]">Live Estimating</span>
+            </div>
+            <div class="space-y-1 border-l border-white/10 pl-3">
+              <span class="text-[#c8a46a] block font-bold">03 / STUDIO</span>
+              <span class="text-[#f1ede5]/90 text-[11px]">Design Advisory</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[9.5px] font-mono text-[#a9a7a1]/70">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="tracking-widest uppercase text-emerald-400/90 font-bold">VERIFIED PLATFORM NETWORK</span>
+          </div>
+          <span class="tracking-widest uppercase">ENTERPRISE GRADE SECURITY</span>
+        </div>
+
+      </section>
+
+      <section id="login-workspace-container" class="lg:col-span-5 bg-[#171b20] flex flex-col justify-center px-6 sm:px-12 lg:px-14 py-12 sm:py-16 relative z-10">
+
+        <div class="absolute top-10 right-10 w-48 h-48 bg-[#c8a46a]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="w-full max-w-md mx-auto space-y-8 relative z-10">
+
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20252b] border border-[#c8a46a]/30 text-[#c8a46a] text-[10px] font-mono font-bold uppercase tracking-[0.25em]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#c8a46a]"></span>
+              WELCOME BACK
+            </div>
+
+            <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-light text-[#f1ede5] tracking-tight leading-[1.1]">
+              SIGN IN<br />
+              <span class="text-[#c8a46a] italic">TO CRAFTIQUE.</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-[#a9a7a1] font-light leading-relaxed">
+              Continue your construction journey.
+            </p>
+          </div>
+
+          <form id="login-form" class="space-y-5" novalidate>
+
+            <div id="login-feedback" class="hidden"></div>
+
+            <div class="space-y-2">
+              <label for="login-email" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+                Email Address <span class="text-[#c8a46a]">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  placeholder="name@craftique.com"
+                  required
+                  autocomplete="email"
+                  class="w-full px-4 py-3.5 bg-[#121518] border border-white/15 rounded-xl text-xs sm:text-sm text-[#f1ede5] placeholder:text-[#a9a7a1]/40 focus:outline-none focus:border-[#c8a46a] transition-all font-light shadow-inner"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="login-password" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+                  Password <span class="text-[#c8a46a]">*</span>
+                </label>
+                <a href="#" id="link-forgot-password" class="font-mono text-[10px] text-[#c8a46a] hover:text-[#e0c08a] transition-colors uppercase tracking-wider">
+                  Forgot?
+                </a>
+              </div>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  placeholder="••••••••••••"
+                  required
+                  autocomplete="current-password"
+                  class="w-full px-4 py-3.5 bg-[#121518] border border-white/15 rounded-xl text-xs sm:text-sm text-[#f1ede5] placeholder:text-[#a9a7a1]/40 focus:outline-none focus:border-[#c8a46a] transition-all font-light shadow-inner"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-2.5 text-xs text-[#a9a7a1] cursor-pointer select-none font-light">
+                <input
+                  type="checkbox"
+                  id="login-remember"
+                  class="w-4 h-4 rounded bg-[#121518] border-white/20 text-[#c8a46a] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#c8a46a]"
+                />
+                <span>Remember this device</span>
+              </label>
+              <span class="text-[10px] font-mono text-[#a9a7a1]/60">SSL 256-BIT</span>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                id="btn-submit-login"
+                class="btn-arch-primary w-full py-4 px-6 text-xs rounded-full cursor-pointer shadow-xl tracking-widest font-mono font-bold flex items-center justify-center gap-2 group"
+              >
+                <span>LOGIN TO CRAFTIQUE</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div class="space-y-4 pt-4 border-t border-white/10">
+            <div class="text-center space-y-2">
+              <span class="text-[11px] font-mono text-[#a9a7a1] uppercase tracking-[0.2em] block">
+                NEW TO CRAFTIQUE?
+              </span>
+              <a
+                href="signup.html"
+                id="link-to-signup"
+                class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#c8a46a] hover:text-[#e0c08a] uppercase tracking-wider transition-colors group"
+              >
+                <span>CREATE YOUR ACCOUNT</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-[#a9a7a1]/70">
+            <a href="explore.html" class="hover:text-[#c8a46a] transition-colors">EXPLORE DIRECTORY</a>
+            <span>•</span>
+            <a href="about.html" class="hover:text-[#c8a46a] transition-colors">ABOUT PLATFORM</a>
+            <span>•</span>
+            <a href="index.html" class="hover:text-[#c8a46a] transition-colors">HOME</a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

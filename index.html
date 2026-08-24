@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRAFTIQUE - Construction Platform</title>
+  <meta name="description" content="A digital platform connecting homeowners, builders, and construction professionals." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arch: {
+              primary: '#171b20',
+              secondary: '#20252b',
+              card: '#252a30',
+              'card-hover': '#2c323a',
+              accent: '#c8a46a',
+              'accent-light': '#e0c08a',
+              'text-primary': '#f1ede5',
+              'text-muted': '#a9a7a1',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#c8a46a',
+              600: '#b48a4d',
+              700: '#9e7b45',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-[#171b20] text-[#f1ede5] antialiased min-h-screen flex flex-col relative selection:bg-[#c8a46a] selection:text-[#171b20]">
+
+  <header id="main-header" class="sticky top-0 z-50 bg-[#171b20]/90 backdrop-blur-md border-b border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <a href="index.html" id="brand-logo" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 border border-[#c8a46a]/60 flex items-center justify-center bg-white/5 transition-all group-hover:border-[#c8a46a]">
+          <div class="w-3.5 h-3.5 border border-[#c8a46a] geo-diamond"></div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-editorial text-xl font-bold tracking-widest text-[#f1ede5] uppercase leading-none">
+            CRAFTIQUE
+          </span>
+          <span class="text-[9px] font-mono tracking-[0.25em] text-[#c8a46a] uppercase mt-1">
+            CONSTRUCTION PLATFORM
+          </span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="hidden md:flex items-center gap-8 lg:gap-10 text-[11px] font-semibold tracking-[0.2em] uppercase">
+        <a href="index.html" id="nav-home" class="text-[#c8a46a] transition-colors">Home</a>
+        <a href="explore.html" id="nav-explore" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">Explore</a>
+        <a href="#how-it-works" id="nav-how-it-works" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">How It Works</a>
+        <a href="about.html" id="nav-about" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">About</a>
+        <a href="#final-cta" id="nav-contact" class="text-[#a9a7a1] hover:text-[#f1ede5] transition-colors">Contact</a>
+      </nav>
+
+      <div id="auth-actions" class="flex items-center gap-4">
+        <a href="login.html" id="btn-login" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#a9a7a1] hover:text-[#f1ede5] px-3 py-2 transition-colors">
+          Login
+        </a>
+        <a href="signup.html" id="btn-get-started" class="btn-arch-primary text-[11px] px-5 py-2.5">
+          Get Started
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <section id="hero-section" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden border-b border-white/10">
+
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85"
+          alt="Luxury Modern Architecture at Dusk"
+          class="w-full h-full object-cover object-center"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-r from-[#171b20]/95 via-[#171b20]/80 to-[#171b20]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171b20] via-transparent to-[#171b20]/40"></div>
+      </div>
+
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <div class="lg:col-span-8 space-y-8">
+
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#c8a46a]/30 bg-[#171b20]/60 backdrop-blur-xs">
+              <span class="w-1.5 h-1.5 bg-[#c8a46a] geo-diamond inline-block"></span>
+              <span class="text-[10px] font-mono font-semibold tracking-[0.25em] text-[#c8a46a] uppercase">
+                ARCHITECTURAL PRECISION NETWORK
+              </span>
+            </div>
+
+            <h1 class="font-editorial text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#f1ede5] uppercase leading-[0.92]">
+              BUILD YOUR<br />
+              <span class="text-[#c8a46a] italic font-light">VISION.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#a9a7a1] max-w-xl leading-relaxed font-light">
+              Connect with verified builders and professionals. From your first idea to the final project, manage your construction journey in one place.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2">
+              <a href="explore.html" id="hero-primary-cta" class="btn-arch-primary">
+                <span>EXPLORE PROFESSIONALS</span>
+                <span class="text-xs">→</span>
+              </a>
+
+              <a href="#how-it-works" id="hero-secondary-cta" class="inline-flex items-center gap-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1ede5] hover:text-[#c8a46a] transition-colors group">
+                <span class="play-circle-btn group-hover:border-[#c8a46a]">
+                  <svg class="w-3.5 h-3.5 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                <span>HOW IT WORKS</span>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-4 justify-end">
+            <div class="flex flex-col items-end gap-6 text-right border-r border-white/15 pr-6 py-4">
+              <div class="space-y-1">
+                <span class="font-mono text-xs text-[#c8a46a] tracking-widest block">01</span>
+                <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#a9a7a1]">OVERVIEW</span>
+              </div>
+              <div class="w-px h-16 bg-gradient-to-b from-[#c8a46a] via-white/20 to-white/5"></div>
+              <div class="space-y-1">
+                <span class="font-mono text-xs text-[#a9a7a1] tracking-widest block">04</span>
+                <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#a9a7a1]">ECOSYSTEM</span>
+              </div>
+              <div class="pt-4 text-[10px] font-mono tracking-widest text-[#a9a7a1]/70 max-w-[140px] uppercase">
+                PRECISION IN EVERY BUILD
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="platform-section" class="py-20 lg:py-28 bg-[#171b20] border-b border-white/10 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-4xl space-y-4">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-1 h-1 bg-[#c8a46a]"></span>
+            <span class="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.25em] text-[#c8a46a]">
+              ONE PLATFORM. THREE PERSPECTIVES.
+            </span>
+          </div>
+
+          <h2 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal text-[#f1ede5] uppercase tracking-tight leading-[1.02]">
+            CONSTRUCTION,<br />
+            <span class="italic text-[#c8a46a] font-light">BUILT AROUND YOU.</span>
+          </h2>
+
+          <p class="text-sm sm:text-base text-[#a9a7a1] max-w-2xl leading-relaxed font-light pt-2">
+            A cohesive architectural ecosystem bridging clients, master builders, and licensed trade consultants into one continuous, transparent pipeline.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="showcase-section" class="py-16 lg:py-24 bg-[#1b1f24] border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div class="arch-card flex flex-col justify-between group">
+            <div>
+              <div class="arch-card-image-wrap aspect-[4/3] w-full border-b border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                  alt="Modern Residential Architecture"
+                  class="arch-card-image w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#252a30] via-transparent to-transparent opacity-80"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <span class="text-[10px] font-mono font-bold tracking-[0.25em] text-[#c8a46a] uppercase block">
+                  FOR HOMEOWNERS
+                </span>
+
+                <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-snug">
+                  TURN IDEAS<br />
+                  <span class="text-[#c8a46a] italic font-light">INTO REAL PROJECTS</span>
+                </h3>
+
+                <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+                  Find the right construction partner, send project requests, and compare professional proposals.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 border-t border-white/5 mt-4">
+              <a href="explore.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors pt-4">
+                <span>EXPLORE</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-card flex flex-col justify-between group">
+            <div>
+              <div class="arch-card-image-wrap aspect-[4/3] w-full border-b border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
+                  alt="Construction Engineering Execution"
+                  class="arch-card-image w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#252a30] via-transparent to-transparent opacity-80"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <span class="text-[10px] font-mono font-bold tracking-[0.25em] text-[#c8a46a] uppercase block">
+                  FOR BUILDERS
+                </span>
+
+                <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-snug">
+                  DISCOVER<br />
+                  <span class="text-[#c8a46a] italic font-light">REAL OPPORTUNITIES</span>
+                </h3>
+
+                <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+                  Receive qualified project requests, review opportunities, and send commercial quotes.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 border-t border-white/5 mt-4">
+              <a href="explore.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors pt-4">
+                <span>EXPLORE</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-card flex flex-col justify-between group">
+            <div>
+              <div class="arch-card-image-wrap aspect-[4/3] w-full border-b border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+                  alt="Architectural Drafting and Studio"
+                  class="arch-card-image w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#252a30] via-transparent to-transparent opacity-80"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <span class="text-[10px] font-mono font-bold tracking-[0.25em] text-[#c8a46a] uppercase block">
+                  FOR PROFESSIONALS
+                </span>
+
+                <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-snug">
+                  SHOWCASE<br />
+                  <span class="text-[#c8a46a] italic font-light">YOUR EXPERTISE</span>
+                </h3>
+
+                <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+                  Architects, designers, and specialists can connect with homeowners looking for the right expertise.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 border-t border-white/5 mt-4">
+              <a href="explore.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors pt-4">
+                <span>EXPLORE</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-card flex flex-col justify-between group">
+            <div>
+              <div class="arch-card-image-wrap aspect-[4/3] w-full border-b border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80"
+                  alt="Finished Architectural Project"
+                  class="arch-card-image w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#252a30] via-transparent to-transparent opacity-80"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <span class="text-[10px] font-mono font-bold tracking-[0.25em] text-[#c8a46a] uppercase block">
+                  ONE PLATFORM
+                </span>
+
+                <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-snug">
+                  FROM REQUEST<br />
+                  <span class="text-[#c8a46a] italic font-light">TO PROJECT</span>
+                </h3>
+
+                <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+                  A structured journey connecting requests, decisions, quotes, and project progress.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 border-t border-white/5 mt-4">
+              <a href="explore.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors pt-4">
+                <span>EXPLORE</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="how-it-works" class="arch-benefits-surface py-20 lg:py-28 border-b border-white/10 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <div class="mb-14 space-y-2">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#c8a46a] block">
+            WHY CRAFTIQUE
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-[#f1ede5] uppercase tracking-tight">
+            ENGINEERED FOR TRANSPARENCY & CRAFT.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+
+          <div class="p-6 sm:p-8 bg-[#171b20]/60 border border-white/10 backdrop-blur-xs space-y-4">
+            <div class="w-10 h-10 border border-[#c8a46a]/60 flex items-center justify-center text-[#c8a46a]">
+
+              <svg class="w-5 h-5 stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-tight">
+              VERIFIED<br />
+              <span class="text-[#c8a46a]">CONNECTIONS</span>
+            </h3>
+
+            <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+              Connect with the right people for your project.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-[#171b20]/60 border border-white/10 backdrop-blur-xs space-y-4">
+            <div class="w-10 h-10 border border-[#c8a46a]/60 flex items-center justify-center text-[#c8a46a]">
+
+              <svg class="w-5 h-5 stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-tight">
+              CLEAR<br />
+              <span class="text-[#c8a46a]">WORKFLOW</span>
+            </h3>
+
+            <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+              From project request to quote and decision.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-[#171b20]/60 border border-white/10 backdrop-blur-xs space-y-4">
+            <div class="w-10 h-10 border border-[#c8a46a]/60 flex items-center justify-center text-[#c8a46a]">
+
+              <svg class="w-5 h-5 stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
+                <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-normal text-[#f1ede5] uppercase leading-tight">
+              BUILT FOR<br />
+              <span class="text-[#c8a46a]">CONSTRUCTION</span>
+            </h3>
+
+            <p class="text-xs text-[#a9a7a1] leading-relaxed font-light">
+              A focused platform designed around real project journeys.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="final-cta" class="py-24 sm:py-32 bg-[#121519] relative overflow-hidden border-b border-white/10 text-center">
+
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#c8a46a]/5 blur-[120px] rounded-full"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-[#c8a46a]/30 bg-white/5">
+          <span class="w-1.5 h-1.5 bg-[#c8a46a] geo-diamond"></span>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#c8a46a]">
+            READY TO START YOUR PROJECT?
+          </span>
+        </div>
+
+        <h2 class="font-editorial text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#f1ede5] uppercase leading-[0.95]">
+          LET'S BUILD<br />
+          <span class="text-[#c8a46a] italic font-light">SOMETHING REAL.</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-[#a9a7a1] max-w-xl mx-auto leading-relaxed font-light">
+          Join CRAFTIQUE and connect with the people who can help turn your vision into reality.
+        </p>
+
+        <div class="pt-4 flex flex-wrap justify-center items-center gap-4">
+          <a href="explore.html" id="cta-explore-btn" class="btn-arch-outline text-xs">
+            EXPLORE THE PLATFORM
+          </a>
+          <a href="signup.html" id="cta-signup-btn" class="btn-arch-primary text-xs">
+            GET STARTED
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="main-footer" class="bg-[#0f1216] text-[#a9a7a1] text-xs border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+        <div class="space-y-4 md:col-span-2">
+          <div class="flex items-center gap-3">
+            <div class="w-7 h-7 border border-[#c8a46a]/60 flex items-center justify-center bg-white/5">
+              <div class="w-2.5 h-2.5 border border-[#c8a46a] geo-diamond"></div>
+            </div>
+            <span class="font-editorial text-lg font-bold tracking-widest text-[#f1ede5] uppercase">
+              CRAFTIQUE
+            </span>
+          </div>
+          <p class="text-xs text-[#a9a7a1] max-w-sm leading-relaxed font-light">
+            A luxury architectural & construction service platform connecting homeowners, general contractors, and design specialists.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#f1ede5]">Navigation</h4>
+          <ul class="space-y-2 text-xs font-light">
+            <li><a href="index.html" class="hover:text-[#c8a46a] transition-colors">Home</a></li>
+            <li><a href="explore.html" class="hover:text-[#c8a46a] transition-colors">Explore Directory</a></li>
+            <li><a href="#how-it-works" class="hover:text-[#c8a46a] transition-colors">How It Works</a></li>
+            <li><a href="about.html" class="hover:text-[#c8a46a] transition-colors">About CRAFTIQUE</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#f1ede5]">Portals</h4>
+          <ul class="space-y-2 text-xs font-light">
+            <li><a href="login.html" class="hover:text-[#c8a46a] transition-colors">Homeowner Access</a></li>
+            <li><a href="login.html" class="hover:text-[#c8a46a] transition-colors">Builder Portal</a></li>
+            <li><a href="login.html" class="hover:text-[#c8a46a] transition-colors">Professional Studio</a></li>
+            <li><a href="signup.html" class="hover:text-[#c8a46a] transition-colors">Create Account</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-[#a9a7a1]/70">
+        <p>© 2026 CRAFTIQUE LITE • ARCHITECTURAL CONSTRUCTION PLATFORM</p>
+        <div class="flex gap-6">
+          <span>PRIVACY POLICY</span>
+          <span>TERMS OF SERVICE</span>
+          <span>ENTERPRISE GRADE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

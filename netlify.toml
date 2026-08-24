@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/homeowner"
+  to = "/homeowner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/builder"
+  to = "/builder/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/professional"
+  to = "/professional/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

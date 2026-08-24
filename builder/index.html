@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Builder Workspace - CRAFTIQUE</title>
+  <meta name="description" content="Review construction opportunities, prepare structured quotations, and manage active building projects." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arch: {
+              primary: '#121518',
+              secondary: '#171b20',
+              card: '#20252b',
+              'card-hover': '#282e36',
+              accent: '#c8a46a',
+              'accent-light': '#e0c08a',
+              'text-primary': '#f1ede5',
+              'text-muted': '#a9a7a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/custom.css" />
+</head>
+<body data-portal-role="builder" class="bg-[#121518] text-[#f1ede5] antialiased min-h-screen selection:bg-[#c8a46a] selection:text-[#121518] relative overflow-x-hidden">
+
+  <div class="grid-pattern-dark fixed inset-0 pointer-events-none z-0 opacity-40"></div>
+
+  <div class="cq-dashboard-shell relative z-10 flex flex-col lg:flex-row min-h-screen">
+
+    <aside id="workspace-sidebar" class="cq-sidebar hidden lg:flex">
+
+      <div class="space-y-6">
+        <a href="../index.html" id="portal-brand-logo" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl border border-[#c8a46a]/60 bg-[#c8a46a]/10 flex items-center justify-center transition-all group-hover:border-[#c8a46a] group-hover:scale-105">
+            <div class="w-4 h-4 border-2 border-[#c8a46a] geo-diamond"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-editorial text-xl font-bold tracking-widest text-[#f1ede5] uppercase leading-none">
+              CRAFTIQUE
+            </span>
+            <span class="text-[8.5px] font-mono tracking-[0.25em] text-[#c8a46a] uppercase mt-1">
+              CONSTRUCTION PLATFORM
+            </span>
+          </div>
+        </a>
+
+        <div class="pt-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#20252b] border border-[#c8a46a]/30 text-[#c8a46a] text-[10px] font-mono font-bold uppercase tracking-wider w-full justify-between">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#c8a46a] animate-pulse"></span>
+              BUILDER WORKSPACE
+            </span>
+            <span class="text-[9px] text-[#a9a7a1] font-mono">v1.8</span>
+          </div>
+        </div>
+
+        <div class="pt-4 space-y-1.5">
+          <span class="text-[10px] font-mono font-bold text-[#a9a7a1]/70 uppercase tracking-[0.2em] px-3 block">
+            MAIN MENU
+          </span>
+          <nav class="space-y-1">
+            <a href="#" id="nav-dashboard" class="cq-nav-item cq-nav-item-active">
+              <svg class="w-4 h-4 cq-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              <span>Overview</span>
+            </a>
+
+            <a href="#request-pipeline" id="nav-requests" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#a9a7a1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+              </svg>
+              <span>Incoming Requests</span>
+            </a>
+
+            <a href="#quote-overview" id="nav-quotes" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#a9a7a1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>My Quotes</span>
+            </a>
+
+            <a href="#active-projects" id="nav-projects" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#a9a7a1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              <span>Projects</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-2 space-y-1.5">
+          <span class="text-[10px] font-mono font-bold text-[#a9a7a1]/70 uppercase tracking-[0.2em] px-3 block">
+            WORKSPACE
+          </span>
+          <nav class="space-y-1">
+            <a href="../explore.html" id="nav-explore-link" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#c8a46a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span class="text-[#f1ede5]">Explore Network</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-2 space-y-1.5">
+          <span class="text-[10px] font-mono font-bold text-[#a9a7a1]/70 uppercase tracking-[0.2em] px-3 block">
+            PREFERENCES
+          </span>
+          <nav class="space-y-1">
+            <a href="#" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#a9a7a1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span>Profile</span>
+            </a>
+            <a href="#" class="cq-nav-item">
+              <svg class="w-4 h-4 text-[#a9a7a1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Settings</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10">
+        <div class="cq-user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div data-user-initials class="w-10 h-10 rounded-xl bg-[#c8a46a] text-[#121518] font-editorial font-bold text-sm flex items-center justify-center shrink-0 border border-[#e0c08a]/60 shadow-sm">
+              AS
+            </div>
+            <div class="flex flex-col text-left truncate">
+              <span data-user-name class="text-xs font-semibold text-[#f1ede5] truncate">Apex Structural Ltd.</span>
+              <span data-user-role class="text-[10px] text-[#c8a46a] font-mono">Verified Builder</span>
+            </div>
+          </div>
+
+          <a href="../login.html" id="btn-portal-logout" class="w-8 h-8 rounded-lg bg-[#252a30] hover:bg-rose-500/20 text-[#a9a7a1] hover:text-rose-400 border border-white/10 flex items-center justify-center transition-colors shrink-0" title="Logout session">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </aside>
+
+    <div class="cq-main">
+
+      <header id="portal-header" class="cq-topbar">
+
+        <div class="flex items-center gap-3">
+
+          <a href="../index.html" class="lg:hidden flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg border border-[#c8a46a]/60 bg-[#c8a46a]/10 flex items-center justify-center">
+              <div class="w-3 h-3 border border-[#c8a46a] geo-diamond"></div>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-2 text-xs font-mono text-[#a9a7a1]">
+            <span class="text-[#a9a7a1]/60">HOME</span>
+            <span class="text-white/20">/</span>
+            <span class="text-[#c8a46a] font-bold">WORKSPACE</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center">
+          <div class="w-72 xl:w-96 bg-[#171b20] border border-white/10 rounded-full px-4 py-2 flex items-center gap-2.5 text-xs text-[#a9a7a1] shadow-inner">
+            <svg class="w-3.5 h-3.5 text-[#a9a7a1]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" placeholder="Search inquiries, estimates, specifications..." class="bg-transparent border-none outline-none text-xs text-[#f1ede5] placeholder-[#a9a7a1]/60 w-full" readonly />
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono text-[#a9a7a1]/60 bg-white/5 rounded border border-white/10">⌘K</kbd>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+          <button id="btn-notifications" class="w-9 h-9 rounded-full bg-[#171b20] hover:bg-[#20252b] text-[#a9a7a1] hover:text-[#f1ede5] border border-white/10 flex items-center justify-center transition-colors relative cursor-pointer" title="Notifications">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c8a46a]"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-3 border-l border-white/10">
+            <div data-user-initials class="w-8 h-8 rounded-full bg-[#c8a46a] text-[#121518] font-editorial font-bold text-xs flex items-center justify-center border border-[#e0c08a]/80 shadow-sm">
+              AS
+            </div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span data-user-name class="text-xs font-semibold text-[#f1ede5] leading-tight">Apex Structural Ltd.</span>
+              <span class="text-[9px] font-mono text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Active Session
+              </span>
+            </div>
+          </div>
+
+          <a href="../login.html" class="lg:hidden px-2.5 py-1.5 bg-[#20252b] text-[#a9a7a1] hover:text-[#f1ede5] border border-white/10 rounded-lg text-[10px] font-mono uppercase ml-1">
+            Exit
+          </a>
+
+        </div>
+
+      </header>
+
+      <nav id="mobile-portal-nav" class="lg:hidden border-b border-white/10 bg-[#171b20] px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none text-[11px] font-mono uppercase tracking-wider">
+        <a href="#" class="text-[#c8a46a] bg-[#20252b] border border-[#c8a46a]/30 px-3 py-1 rounded-full whitespace-nowrap">Dashboard</a>
+        <a href="#request-pipeline" class="text-[#a9a7a1] hover:text-[#f1ede5] px-3 py-1 rounded-full whitespace-nowrap">Incoming Requests</a>
+        <a href="#quote-overview" class="text-[#a9a7a1] hover:text-[#f1ede5] px-3 py-1 rounded-full whitespace-nowrap">Quotes</a>
+        <a href="#active-projects" class="text-[#a9a7a1] hover:text-[#f1ede5] px-3 py-1 rounded-full whitespace-nowrap">Projects</a>
+        <a href="../explore.html" class="text-[#a9a7a1] hover:text-[#f1ede5] px-3 py-1 rounded-full whitespace-nowrap">Explore Network</a>
+      </nav>
+
+      <main class="flex-grow p-4 sm:p-6 lg:p-8 space-y-8 max-w-[1600px] w-full mx-auto">
+
+        <section id="workspace-hero" class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-2">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c8a46a]/10 border border-[#c8a46a]/30 text-[#c8a46a] text-[10px] font-mono font-bold uppercase tracking-widest">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#c8a46a]"></span>
+              BUILDER COMMAND CENTER
+            </div>
+
+            <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-light text-[#f1ede5] tracking-tight leading-none">
+              WELCOME BACK, <span data-welcome-name class="text-[#c8a46a] italic">Apex.</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-[#a9a7a1] leading-relaxed max-w-2xl font-light">
+              Manage incoming opportunities, prepare estimates, and move construction work forward from one connected workspace.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a href="#request-pipeline" class="btn-arch-primary rounded-full px-6 py-3 text-xs shadow-lg flex items-center gap-2">
+              <span>VIEW INCOMING REQUESTS →</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <section id="builder-statistics" class="lg:col-span-8 cq-panel bg-gradient-to-br from-[#1c2128] via-[#171b20] to-[#14171b] border border-white/10 rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+            <div class="grid-pattern-dark opacity-30"></div>
+
+            <div class="relative z-10 space-y-6">
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">OPERATIONS OVERVIEW</span>
+                  <h2 class="font-editorial text-2xl sm:text-3xl font-light text-[#f1ede5]">YOUR BUILD OPERATIONS</h2>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-mono text-[#a9a7a1]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>LIVE PLATFORM SYNC</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <div class="cq-metric p-4 sm:p-5 flex flex-col justify-between space-y-2 border border-amber-500/20 bg-[#171b20]/80 rounded-2xl">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#a9a7a1]">NEW REQUESTS</span>
+                    <span class="w-2 h-2 rounded-full bg-[#c8a46a] animate-pulse"></span>
+                  </div>
+                  <div id="stat-builder-new-requests" class="font-editorial text-3xl sm:text-4xl font-light text-[#c8a46a]">00</div>
+                  <div class="text-[10px] text-[#a9a7a1] font-light flex items-center gap-1">
+                    <span>Awaiting your review</span>
+                  </div>
+                </div>
+
+                <div class="cq-metric p-4 sm:p-5 flex flex-col justify-between space-y-2 border border-white/10 bg-[#171b20]/80 rounded-2xl">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#a9a7a1]">UNDER REVIEW</span>
+                    <span class="w-2 h-2 rounded-full bg-[#e0c08a]"></span>
+                  </div>
+                  <div id="stat-builder-review-requests" class="font-editorial text-3xl sm:text-4xl font-light text-[#f1ede5]">00</div>
+                  <div class="text-[10px] text-[#a9a7a1] font-light flex items-center gap-1">
+                    <span>Ready for next action</span>
+                  </div>
+                </div>
+
+                <div class="cq-metric p-4 sm:p-5 flex flex-col justify-between space-y-2 border border-emerald-500/20 bg-[#171b20]/80 rounded-2xl">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#a9a7a1]">ACTIVE QUOTES</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div id="stat-builder-active-quotes" class="font-editorial text-3xl sm:text-4xl font-light text-emerald-400">00</div>
+                  <div class="text-[10px] text-[#a9a7a1] font-light flex items-center gap-1">
+                    <span>Estimates dispatched</span>
+                  </div>
+                </div>
+
+                <div class="cq-metric p-4 sm:p-5 flex flex-col justify-between space-y-2 border border-white/10 bg-[#171b20]/80 rounded-2xl">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#a9a7a1]">ACTIVE PROJECTS</span>
+                    <div class="w-2.5 h-2.5 border border-[#c8a46a] geo-diamond"></div>
+                  </div>
+                  <div id="stat-builder-active-projects" class="font-editorial text-3xl sm:text-4xl font-light text-[#f1ede5]">00</div>
+                  <div id="stat-builder-active-projects-sub" class="text-[10px] text-[#a9a7a1] font-light truncate">
+                    <span>On-site construction</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-4 text-[#a9a7a1] font-light">
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Verified Contractor Status
+                  </span>
+                  <span class="hidden sm:inline text-white/20">•</span>
+                  <span class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#c8a46a]"></span>
+                    Direct Client Opportunities
+                  </span>
+                </div>
+                <a href="#request-pipeline" class="text-xs font-mono text-[#c8a46a] hover:text-[#e0c08a] uppercase tracking-wider transition-colors flex items-center gap-1">
+                  View Incoming Pipeline ↓
+                </a>
+              </div>
+
+            </div>
+          </section>
+
+          <section id="workflow-insight" class="lg:col-span-4 cq-panel-dark rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between space-y-6">
+            <div class="grid-pattern-dark opacity-20"></div>
+
+            <div class="relative z-10 space-y-5">
+
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">PLATFORM INSIGHT</span>
+                  <h3 class="font-editorial text-xl font-normal text-[#f1ede5]">WORKFLOW INSIGHT</h3>
+                </div>
+                <div class="w-6 h-6 rounded-full bg-[#c8a46a]/15 text-[#c8a46a] flex items-center justify-center font-mono text-xs">
+                  ✦
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="text-[10px] font-mono text-[#a9a7a1] uppercase tracking-wider block">
+                  BUILDER WORKFLOW
+                </span>
+
+                <div class="space-y-2 pt-1 font-mono text-xs">
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#20252b] border border-[#c8a46a]/30">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-[#c8a46a]/20 text-[#c8a46a] text-[10px] font-bold flex items-center justify-center">01</span>
+                      <span class="text-[#f1ede5] font-sans font-medium text-xs">REQUESTS RECEIVED</span>
+                    </div>
+                    <span class="text-[9px] font-mono text-[#c8a46a] uppercase bg-[#c8a46a]/10 px-2 py-0.5 rounded-full">INBOX</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#20252b] border border-white/10">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold flex items-center justify-center">02</span>
+                      <span class="text-[#f1ede5] font-sans font-medium text-xs">REVIEW & DECISION</span>
+                    </div>
+                    <span class="text-[9px] font-mono text-amber-400 uppercase bg-amber-500/10 px-2 py-0.5 rounded-full">TRIAGE</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#20252b] border border-emerald-500/20">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center">03</span>
+                      <span class="text-[#f1ede5] font-sans font-medium text-xs">QUOTE PREPARATION</span>
+                    </div>
+                    <span class="text-[9px] font-mono text-emerald-400 uppercase bg-emerald-500/10 px-2 py-0.5 rounded-full">ESTIMATION</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#171b20] border border-white/5 opacity-80">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-white/10 text-[#a9a7a1] text-[10px] font-bold flex items-center justify-center">04</span>
+                      <span class="text-[#a9a7a1] font-sans font-medium text-xs">PROJECT EXECUTION</span>
+                    </div>
+                    <span class="text-[9px] font-mono text-[#a9a7a1]/60 uppercase">ON-SITE</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#121518] border border-white/10 space-y-1.5">
+                <span class="text-[9px] font-mono text-[#c8a46a] uppercase tracking-wider block">ACTIVE SITE OPERATION</span>
+                <p class="font-editorial text-base text-[#f1ede5] leading-snug">
+                  Greenfield Villa Construction
+                </p>
+                <div class="flex items-center justify-between text-[11px] text-[#a9a7a1] pt-1 font-light">
+                  <span>Location: New Chandigarh</span>
+                  <span class="text-emerald-400 font-mono font-medium">72% Superstructure</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <section id="request-pipeline" class="cq-panel bg-[#171b20] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-white/10">
+            <div>
+              <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">OPPORTUNITY PIPELINE</span>
+              <h3 id="builder-request-count-title" class="font-editorial text-2xl sm:text-3xl font-light text-[#f1ede5]">
+                Incoming Requests (0)
+              </h3>
+              <p class="text-xs text-[#a9a7a1] font-light mt-0.5">
+                Direct homeowner inquiries and project specification requirements awaiting evaluation.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-mono text-[#a9a7a1]">
+              <span class="w-2 h-2 rounded-full bg-[#c8a46a]"></span>
+              <span>Accept requests to prepare structured quotes</span>
+            </div>
+          </div>
+
+          <div id="builder-requests-container" class="overflow-x-auto rounded-2xl border border-white/10 bg-[#121518]">
+            <table id="builder-requests-table" class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-[#1c2128] text-[10px] font-mono uppercase tracking-wider text-[#c8a46a]">
+                  <th class="py-3.5 px-4 font-bold">Request Title</th>
+                  <th class="py-3.5 px-4 font-bold">Homeowner Client</th>
+                  <th class="py-3.5 px-4 font-bold">Project Type</th>
+                  <th class="py-3.5 px-4 font-bold">Location</th>
+                  <th class="py-3.5 px-4 font-bold">Budget Range</th>
+                  <th class="py-3.5 px-4 font-bold">Received</th>
+                  <th class="py-3.5 px-4 text-right font-bold">Status / Decision</th>
+                </tr>
+              </thead>
+              <tbody id="builder-requests-tbody" class="divide-y divide-white/5 font-light">
+
+              </tbody>
+            </table>
+
+            <div id="builder-requests-empty" class="hidden p-12 text-center bg-[#121518] space-y-3 my-2">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-[#c8a46a]/15 text-[#c8a46a] flex items-center justify-center font-bold text-lg border border-[#c8a46a]/30">
+                ✦
+              </div>
+              <h4 class="font-editorial text-xl font-medium text-[#f1ede5]">NO INCOMING REQUESTS YET</h4>
+              <p class="text-xs text-[#a9a7a1] max-w-md mx-auto font-light leading-relaxed">
+                Direct homeowner inquiries dispatched to your builder profile will appear in this pipeline for scope triage and formal estimation.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <div class="lg:col-span-7 space-y-6">
+            <section id="quote-overview" class="cq-panel bg-[#171b20] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">OUTBOUND ESTIMATES</span>
+                  <h3 id="builder-quote-count-title" class="font-editorial text-2xl font-light text-[#f1ede5]">
+                    Quote Overview (0)
+                  </h3>
+                </div>
+                <span class="text-xs font-mono text-[#a9a7a1]">Dispatched commercial proposals</span>
+              </div>
+
+              <div id="builder-quotes-container">
+                <div id="builder-quotes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                </div>
+
+                <div id="builder-quotes-empty" class="hidden p-8 text-center bg-[#121518] rounded-2xl border border-white/10 space-y-2">
+                  <div class="w-10 h-10 mx-auto rounded-xl bg-[#c8a46a]/15 text-[#c8a46a] flex items-center justify-center font-bold text-sm">
+                    ✦
+                  </div>
+                  <h4 class="font-editorial text-lg font-medium text-[#f1ede5]">NO QUOTES CREATED YET</h4>
+                  <p class="text-xs text-[#a9a7a1] max-w-sm mx-auto font-light leading-relaxed">
+                    Accept an incoming homeowner inquiry above to prepare and dispatch an itemized construction quotation.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="priority-opportunities" class="cq-panel-soft rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">HIGH VALUE INQUIRIES</span>
+                  <h4 class="font-editorial text-xl font-normal text-[#f1ede5]">Operational Priorities</h4>
+                </div>
+                <span class="text-xs text-[#a9a7a1] font-light">Verified Leads</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="p-4 rounded-2xl bg-[#171b20] border border-[#c8a46a]/30 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full bg-[#c8a46a]/15 text-[#c8a46a] border border-[#c8a46a]/30 text-[9px] font-mono font-bold uppercase">
+                      High Priority
+                    </span>
+                    <span class="text-[10px] font-mono text-[#a9a7a1]">REQ-2026-081</span>
+                  </div>
+                  <div>
+                    <h5 class="font-editorial text-lg font-normal text-[#f1ede5]">Modern Residence Renovation</h5>
+                    <p class="text-xs text-[#a9a7a1] font-light">Client: Alex Morgan • Chandigarh</p>
+                    <p class="text-xs text-[#c8a46a] font-mono mt-1 font-semibold">₹15,00,000 – ₹20,00,000</p>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+                    <span class="text-[10px] text-[#a9a7a1] font-mono">Full Structural</span>
+                    <a href="#request-pipeline" class="text-xs font-mono text-[#c8a46a] hover:text-[#e0c08a] uppercase">Review →</a>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#171b20] border border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-mono uppercase">
+                      Shortlisted
+                    </span>
+                    <span class="text-[10px] font-mono text-[#a9a7a1]">REQ-2026-074</span>
+                  </div>
+                  <div>
+                    <h5 class="font-editorial text-lg font-normal text-[#f1ede5]">Independent House Build</h5>
+                    <p class="text-xs text-[#a9a7a1] font-light">Client: Dr. R. Verma • Panchkula</p>
+                    <p class="text-xs text-[#f1ede5] font-mono mt-1 font-semibold">₹45,00,000 – ₹55,00,000</p>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+                    <span class="text-[10px] text-[#a9a7a1] font-mono">G+2 Floor Shell</span>
+                    <a href="#request-pipeline" class="text-xs font-mono text-[#c8a46a] hover:text-[#e0c08a] uppercase">Review →</a>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+
+            <section id="active-projects" class="cq-panel-dark rounded-3xl p-6 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">ON-SITE EXECUTION</span>
+                  <h3 class="font-editorial text-xl font-normal text-[#f1ede5]">Active Projects (2)</h3>
+                </div>
+                <span class="text-xs font-mono text-[#c8a46a]">Construction Tracking</span>
+              </div>
+
+              <div class="space-y-4">
+
+                <div class="p-4 rounded-2xl bg-[#121518] border border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#a9a7a1] text-[9px] font-mono uppercase">
+                      New Chandigarh
+                    </span>
+                    <span class="text-xs font-mono font-bold text-[#c8a46a]">72% Complete</span>
+                  </div>
+                  <div>
+                    <h4 class="font-editorial text-lg font-normal text-[#f1ede5]">Greenfield Villa Construction</h4>
+                    <p class="text-xs text-[#a9a7a1] font-light">Client: K. Singhania</p>
+                  </div>
+                  <div class="space-y-1 font-light">
+                    <div class="flex justify-between text-[11px]">
+                      <span class="text-[#a9a7a1]">Superstructure & Masonry</span>
+                      <span class="text-[#c8a46a] font-mono">72%</span>
+                    </div>
+                    <div class="w-full bg-[#171b20] h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-[#c8a46a] h-1.5 rounded-full w-[72%]"></div>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-[#a9a7a1] font-light">
+                    <span>Target: Nov 2026</span>
+                    <span class="text-emerald-400 font-mono text-[10px] uppercase">On Schedule</span>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#121518] border border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#a9a7a1] text-[9px] font-mono uppercase">
+                      IT Park, Chandigarh
+                    </span>
+                    <span class="text-xs font-mono font-bold text-[#c8a46a]">38% Complete</span>
+                  </div>
+                  <div>
+                    <h4 class="font-editorial text-lg font-normal text-[#f1ede5]">Horizon Corporate Remodel</h4>
+                    <p class="text-xs text-[#a9a7a1] font-light">Client: Horizon Media Corp</p>
+                  </div>
+                  <div class="space-y-1 font-light">
+                    <div class="flex justify-between text-[11px]">
+                      <span class="text-[#a9a7a1]">Structural Steel & Framing</span>
+                      <span class="text-[#c8a46a] font-mono">38%</span>
+                    </div>
+                    <div class="w-full bg-[#171b20] h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-[#c8a46a] h-1.5 rounded-full w-[38%]"></div>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-[#a9a7a1] font-light">
+                    <span>Target: Jan 2027</span>
+                    <span class="text-[#c8a46a] font-mono text-[10px] uppercase">In Progress</span>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            <section id="activity-timeline" class="cq-panel bg-[#171b20] border border-white/10 rounded-3xl p-6 space-y-4">
+              <div class="pb-3 border-b border-white/10 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-[0.25em]">AUDIT LOG</span>
+                  <h3 class="font-editorial text-xl font-normal text-[#f1ede5]">Activity Timeline</h3>
+                </div>
+                <div class="w-2 h-2 rounded-full bg-[#c8a46a]"></div>
+              </div>
+
+              <div class="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-white/10 text-xs">
+
+                <div class="relative space-y-0.5">
+                  <span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-[#c8a46a] border-2 border-[#171b20]"></span>
+                  <p class="font-semibold text-[#f1ede5] leading-snug">
+                    New inquiry received from Alex Morgan
+                  </p>
+                  <span class="text-[10px] text-[#a9a7a1] font-mono block">2 hours ago</span>
+                </div>
+
+                <div class="relative space-y-0.5">
+                  <span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-[#f1ede5] border-2 border-[#171b20]"></span>
+                  <p class="font-semibold text-[#f1ede5] leading-snug">
+                    Residential renovation opportunity reviewed
+                  </p>
+                  <span class="text-[10px] text-[#a9a7a1] font-mono block">Yesterday, 17:30</span>
+                </div>
+
+                <div class="relative space-y-0.5">
+                  <span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#171b20]"></span>
+                  <p class="font-semibold text-[#f1ede5] leading-snug">
+                    Quote sent to Alex Morgan (₹18,50,000)
+                  </p>
+                  <span class="text-[10px] text-[#a9a7a1] font-mono block">Yesterday, 11:15</span>
+                </div>
+
+                <div class="relative space-y-0.5">
+                  <span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-[#a9a7a1] border-2 border-[#171b20]"></span>
+                  <p class="font-semibold text-[#f1ede5] leading-snug">
+                    Milestone certified for Villa Construction
+                  </p>
+                  <span class="text-[10px] text-[#a9a7a1] font-mono block">19 Aug 2026</span>
+                </div>
+
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+
+      </main>
+
+      <footer id="portal-footer" class="bg-[#0f1216] text-[#a9a7a1] border-t border-white/5 text-xs mt-12">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-5 h-5 border border-[#c8a46a]/60 flex items-center justify-center bg-white/5 rounded">
+              <div class="w-2 h-2 border border-[#c8a46a] geo-diamond"></div>
+            </div>
+            <span class="font-editorial text-sm font-bold tracking-widest text-[#f1ede5] uppercase">
+              CRAFTIQUE
+            </span>
+            <span class="text-white/20">|</span>
+            <span class="text-[11px] font-mono text-[#a9a7a1]">BUILDER COMMAND CENTER</span>
+          </div>
+          <div class="text-[10px] font-mono text-[#a9a7a1]/60">
+            © 2026 CRAFTIQUE LITE • ALL RIGHTS RESERVED
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <div id="quote-modal" class="fixed inset-0 bg-[#0f1216]/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#1c2128] max-w-xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto border border-[#c8a46a]/40 shadow-2xl rounded-3xl text-[#f1ede5]">
+
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="space-y-1">
+          <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-widest">COMMERCIAL ESTIMATION</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-light text-[#f1ede5]">Prepare Project Quote</h3>
+        </div>
+        <button type="button" data-action="close-quote-modal" class="w-8 h-8 rounded-full flex items-center justify-center bg-[#171b20] hover:bg-white/10 text-[#a9a7a1] hover:text-[#f1ede5] font-bold text-sm transition-colors cursor-pointer" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#121518] border border-white/10 space-y-2">
+        <span class="text-[10px] font-mono font-bold text-[#c8a46a] uppercase tracking-wider block">Target Project Context</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-light">
+          <div>
+            <span class="text-[#a9a7a1] block text-[11px]">Project Title:</span>
+            <span id="quote-context-title" class="font-normal text-[#f1ede5] block font-editorial text-sm">—</span>
+          </div>
+          <div>
+            <span class="text-[#a9a7a1] block text-[11px]">Homeowner Client:</span>
+            <span id="quote-context-client" class="font-normal text-[#f1ede5] block">—</span>
+          </div>
+          <div>
+            <span class="text-[#a9a7a1] block text-[11px]">Category / Type:</span>
+            <span id="quote-context-type" class="font-normal text-[#f1ede5] block">—</span>
+          </div>
+          <div>
+            <span class="text-[#a9a7a1] block text-[11px]">Site Location:</span>
+            <span id="quote-context-location" class="font-normal text-[#f1ede5] block">—</span>
+          </div>
+          <div class="sm:col-span-2">
+            <span class="text-[#a9a7a1] block text-[11px]">Homeowner Budget Range:</span>
+            <span id="quote-context-budget" class="font-medium text-[#c8a46a] block font-mono">—</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="quote-creation-form" class="space-y-4" novalidate>
+        <input type="hidden" id="quote-request-id-input" value="" />
+
+        <div id="quote-form-error" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-semibold text-rose-400"></div>
+
+        <div class="space-y-1.5">
+          <label for="quote-amount-input" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+            Quote Amount (₹) <span class="text-[#c8a46a]">*</span>
+          </label>
+          <input
+            type="number"
+            id="quote-amount-input"
+            min="1"
+            step="1"
+            placeholder="e.g. 1850000"
+            class="w-full bg-[#121518] border border-white/15 rounded-xl px-4 py-3 text-xs text-[#f1ede5] placeholder-[#a9a7a1]/50 focus:outline-none focus:border-[#c8a46a] font-mono"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="quote-timeline-input" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+            Estimated Timeline <span class="text-[#c8a46a]">*</span>
+          </label>
+          <input
+            type="text"
+            id="quote-timeline-input"
+            placeholder="e.g. 6 weeks, 45 days, 3 months"
+            class="w-full bg-[#121518] border border-white/15 rounded-xl px-4 py-3 text-xs text-[#f1ede5] placeholder-[#a9a7a1]/50 focus:outline-none focus:border-[#c8a46a] font-light"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="quote-description-input" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+            Scope / Proposal Details <span class="text-[#c8a46a]">*</span>
+          </label>
+          <textarea
+            id="quote-description-input"
+            rows="4"
+            placeholder="Outline the detailed deliverables, methodology, milestones, and material specifications (minimum 20 characters)..."
+            class="w-full bg-[#121518] border border-white/15 rounded-xl px-4 py-3 text-xs text-[#f1ede5] placeholder-[#a9a7a1]/50 focus:outline-none focus:border-[#c8a46a] font-light"
+          ></textarea>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="quote-notes-input" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+            Additional Notes <span class="text-[#a9a7a1]/50 font-normal normal-case">(Optional)</span>
+          </label>
+          <textarea
+            id="quote-notes-input"
+            rows="2"
+            placeholder="Payment stages, exclusions, validity period, or prerequisites..."
+            class="w-full bg-[#121518] border border-white/15 rounded-xl px-4 py-3 text-xs text-[#f1ede5] placeholder-[#a9a7a1]/50 focus:outline-none focus:border-[#c8a46a] font-light"
+          ></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            data-action="close-quote-modal"
+            class="btn-arch-outline rounded-full text-xs px-5 py-2.5 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="btn-submit-quote"
+            class="btn-arch-primary rounded-full text-xs px-6 py-2.5 cursor-pointer"
+          >
+            Send Quote
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
