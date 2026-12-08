@@ -37,12 +37,31 @@ const userSchema = new mongoose.Schema(
     companyName: {
       type: String,
       trim: true
+    },
+    emailVerified: {
+      type: Boolean
+    },
+    emailVerifiedAt: {
+      type: Date,
+      default: null
+    },
+    emailVerificationTokenHash: {
+      type: String,
+      default: null,
+      select: false
+    },
+    emailVerificationExpiresAt: {
+      type: Date,
+      default: null,
+      select: false
     }
   },
   {
     timestamps: true
   }
 );
+
+userSchema.index({ emailVerificationTokenHash: 1 }, { sparse: true });
 
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return bcrypt.compare(candidatePassword, this.passwordHash);
@@ -51,6 +70,8 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
 userSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.passwordHash;
+  delete obj.emailVerificationTokenHash;
+  delete obj.emailVerificationExpiresAt;
   delete obj.__v;
   return obj;
 };

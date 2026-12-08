@@ -19,7 +19,17 @@ export const config = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   maxFileSizeBytes: parseInt(process.env.MAX_FILE_SIZE_BYTES || "5242880", 10),
   uploadDir: process.env.UPLOAD_DIR || "./server/uploads",
-  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:3000"
+  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:3000",
+  appBaseUrl: (process.env.APP_BASE_URL || `${process.env.CLIENT_ORIGIN || "http://localhost:3000"}/craftique`).replace(/\/+$/, ""),
+  emailVerificationTtlHours: Math.max(1, parseInt(process.env.EMAIL_VERIFICATION_TTL_HOURS || "24", 10) || 24),
+  smtp: {
+    host: process.env.SMTP_HOST || "",
+    port: parseInt(process.env.SMTP_PORT || "587", 10),
+    secure: String(process.env.SMTP_SECURE || "false").toLowerCase() === "true",
+    user: process.env.SMTP_USER || "",
+    pass: process.env.SMTP_PASS || "",
+    from: process.env.SMTP_FROM || "CRAFTIQUE <no-reply@craftique.local>"
+  }
 };
 
 export function validateEnv() {

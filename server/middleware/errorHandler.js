@@ -45,9 +45,12 @@ export function errorHandler(err, req, res, next) {
 
   if (err.code === 11000) {
     const field = Object.keys(err.keyValue || {})[0] || "field";
+    const duplicateMessage = field === "email"
+      ? "This email address is already registered. Please log in."
+      : `An entry with this ${field} already exists.`;
     return res.status(409).json({
       success: false,
-      error: `An entry with this ${field} already exists.`
+      error: duplicateMessage
     });
   }
 
@@ -65,9 +68,9 @@ export function errorHandler(err, req, res, next) {
   }
 
   const status = err.statusCode || err.status || 500;
-  const message = status === 500 && process.env.NODE_ENV === "production"
-    ? "Internal server error occurred."
-    : err.message || "An unexpected error occurred.";
+  const message = status >= 500
+    ? "An unexpected server error occurred. Please try again later."
+    : err.message || "Request could not be processed.";
 
   res.status(status).json({
     success: false,

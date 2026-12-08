@@ -1,3 +1,7 @@
+import mongoose from "mongoose";
+import { config } from "./config/env.js";
+import { User } from "./models/User.js";
+
 const BASE = "http://localhost:5000/api";
 let passed = 0;
 let failed = 0;
@@ -80,33 +84,43 @@ async function runE2E() {
 
   console.log("\n--- B. Three-Role Registration & JWT Authentication ---");
 
-  const regHoA = await api("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({ name: "Homeowner Alpha", email: hoAEmail, password: "Password@123", confirmPassword: "Password@123", role: "homeowner" })
-  });
-  const regHoB = await api("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({ name: "Homeowner Beta", email: hoBEmail, password: "Password@123", confirmPassword: "Password@123", role: "homeowner" })
-  });
-  const regBuilder = await api("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({ name: "Builder Apex", email: builderEmail, password: "Password@123", confirmPassword: "Password@123", role: "builder" })
-  });
-  const regPro = await api("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({ name: "Studio Maya", email: proEmail, password: "Password@123", confirmPassword: "Password@123", role: "professional" })
-  });
+  async function registerAndVerify(name, email, role) {
+    const reg = await api("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password: "Password@123", confirmPassword: "Password@123", role })
+    });
+    if (reg.status !== 201) return { reg, token: null, id: null };
 
-  assert(regHoA.status === 201 && Boolean(regHoA.data?.user?.token), "Homeowner A registered with JWT");
-  assert(regHoB.status === 201 && Boolean(regHoB.data?.user?.token), "Homeowner B registered with JWT");
-  assert(regBuilder.status === 201 && Boolean(regBuilder.data?.user?.token), "Builder registered with JWT");
-  assert(regPro.status === 201 && Boolean(regPro.data?.user?.token), "Professional registered with JWT");
+    if (!mongoose.connection.readyState) {
+      await mongoose.connect(config.mongoUri);
+    }
+    await User.updateOne(
+      { email: email.toLowerCase() },
+      { $set: { emailVerified: true, emailVerifiedAt: new Date(), emailVerificationTokenHash: null, emailVerificationExpiresAt: null } }
+    );
 
-  const hoAToken = regHoA.data.user.token;
-  const hoBToken = regHoB.data.user.token;
-  const builderToken = regBuilder.data.user.token;
-  const proToken = regPro.data.user.token;
-  const hoAId = regHoA.data.user.id;
+    const login = await api("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password: "Password@123", role })
+    });
+    return { reg, login, token: login.data?.user?.token || null, id: login.data?.user?.id || null };
+  }
+
+  const regHoA = await registerAndVerify("Homeowner Alpha", hoAEmail, "homeowner");
+  const regHoB = await registerAndVerify("Homeowner Beta", hoBEmail, "homeowner");
+  const regBuilder = await registerAndVerify("Builder Apex", builderEmail, "builder");
+  const regPro = await registerAndVerify("Studio Maya", proEmail, "professional");
+
+  assert(regHoA.reg.status === 201 && Boolean(regHoA.token), "Homeowner A registered with JWT");
+  assert(regHoB.reg.status === 201 && Boolean(regHoB.token), "Homeowner B registered with JWT");
+  assert(regBuilder.reg.status === 201 && Boolean(regBuilder.token), "Builder registered with JWT");
+  assert(regPro.reg.status === 201 && Boolean(regPro.token), "Professional registered with JWT");
+
+  const hoAToken = regHoA.token;
+  const hoBToken = regHoB.token;
+  const builderToken = regBuilder.token;
+  const proToken = regPro.token;
+  const hoAId = regHoA.id;
 
   const privEscReq = await api("/requests", {
     method: "POST",
@@ -308,6 +322,9 @@ async function runE2E() {
   console.log("\n-------------------------------------------------------------");
   console.log(`E2E Results: ${passed} Passed, ${failed} Failed.`);
   console.log("-------------------------------------------------------------\n");
+  if (mongoose.connection.readyState) {
+    await mongoose.disconnect();
+  }
   if (failed > 0) process.exit(1);
 }
 

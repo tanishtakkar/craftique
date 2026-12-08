@@ -1,5 +1,5 @@
 import './ui.js';
-import { loginUser, registerUser, DEMO_USERS } from '../src/services/authService.js';
+import { loginUser, registerUser, verifyEmailToken, resendVerificationEmail, DEMO_USERS } from '../src/services/authService.js';
 
 var CRAFTIQUE = window.CRAFTIQUE = window.CRAFTIQUE || {};
 
@@ -22,6 +22,8 @@ CRAFTIQUE.showSignupFeedback = function (message, type) {
   feedbackEl.textContent = message;
   if (type === "success") {
     feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 block";
+  } else if (type === "warning") {
+    feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 block";
   } else {
     feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30 block";
   }
@@ -89,6 +91,16 @@ CRAFTIQUE.handleSignup = async function (event) {
       CRAFTIQUE.setData(CRAFTIQUE.keys.USERS, users);
     }
 
+    if (registeredUser.requiresVerification || !registeredUser.token) {
+      var verificationMsg = registeredUser.message || "Please check your email to verify your account.";
+      var deliverySent = registeredUser.emailDelivery && registeredUser.emailDelivery.sent;
+      CRAFTIQUE.showSignupFeedback(verificationMsg, deliverySent ? "success" : "warning");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+      }
+      return;
+    }
+
     CRAFTIQUE.setCurrentUser(registeredUser, false);
     CRAFTIQUE.showSignupFeedback("Account registered and authenticated. Opening your workspace...", "success");
 
@@ -124,6 +136,8 @@ CRAFTIQUE.showLoginFeedback = function (message, type) {
   feedbackEl.textContent = message;
   if (type === "success") {
     feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 block";
+  } else if (type === "warning") {
+    feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 block";
   } else {
     feedbackEl.className = "p-3.5 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30 block";
   }
@@ -367,7 +381,29 @@ CRAFTIQUE.handleLogin = async function (event) {
       CRAFTIQUE.redirectByRole(authenticatedUser.role);
     }, 700);
   } catch (err) {
-    CRAFTIQUE.showLoginFeedback(err.message || "Invalid email address or password.", "error");
+    var errMsg = err.message || "Invalid email address or password.";
+    CRAFTIQUE.showLoginFeedback(errMsg, "error");
+    if (errMsg.toLowerCase().indexOf("verify your email") !== -1) {
+      var feedbackEl = document.getElementById("login-feedback");
+      if (feedbackEl) {
+        var resendBtn = document.createElement("button");
+        resendBtn.type = "button";
+        resendBtn.className = "mt-2 inline-block underline text-[#c8a46a] hover:text-[#e0c08a] text-xs font-semibold cursor-pointer";
+        resendBtn.textContent = "Resend verification email";
+        resendBtn.addEventListener("click", async function () {
+          resendBtn.disabled = true;
+          resendBtn.textContent = "Sending verification link...";
+          try {
+            var res = await resendVerificationEmail(email);
+            CRAFTIQUE.showLoginFeedback(res.message || "Please check your email to verify your account.", "success");
+          } catch (resendErr) {
+            CRAFTIQUE.showLoginFeedback(resendErr.message || "Unable to resend verification email.", "error");
+          }
+        });
+        feedbackEl.appendChild(document.createElement("br"));
+        feedbackEl.appendChild(resendBtn);
+      }
+    }
     if (submitBtn) {
       submitBtn.disabled = false;
     }
@@ -413,6 +449,28 @@ CRAFTIQUE.initializeLoginPage = function () {
   }
   CRAFTIQUE._roleManuallySelected = false;
   loginForm.addEventListener("submit", CRAFTIQUE.handleLogin);
+
+  try {
+    var params = new URLSearchParams(window.location.search || "");
+    var verifyToken = params.get("verify_token");
+    if (verifyToken) {
+      CRAFTIQUE.showLoginFeedback("Verifying your email address...", "success");
+      verifyEmailToken(verifyToken)
+        .then(function (res) {
+          CRAFTIQUE.showLoginFeedback(res.message || "Your email has been verified successfully.", "success");
+        })
+        .catch(function (err) {
+          CRAFTIQUE.showLoginFeedback(err.message || "This verification link has expired. Request a new one.", "error");
+        })
+        .finally(function () {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        });
+    }
+  } catch (urlErr) {
+    console.warn("[AUTH] Could not parse verification query parameters:", urlErr);
+  }
 
   var roleRadios = document.getElementsByName("login_role");
   for (var r = 0; r < roleRadios.length; r++) {

@@ -8,6 +8,11 @@ function legacyReactRedirect(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = req.url?.split('?')[0];
+        if (url === '/' || url === '/craftique') {
+          res.writeHead(302, { Location: '/craftique/' });
+          res.end();
+          return;
+        }
         if (url && (url === '/craftique/react' || url.startsWith('/craftique/react/') || url === '/craftique/react.html')) {
           let target = '/craftique/index.html';
           if (url.includes('/explore')) target = '/craftique/explore.html';

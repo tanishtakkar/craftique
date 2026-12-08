@@ -147,7 +147,23 @@ npm run test:server   # Backend unit & fail-closed security suite (53 tests; sto
 
 ---
 
-## 10. Documentation
+## 10. Deployment Instructions
+
+1. **Production Environment Variables**: Configure `NODE_ENV=production`, a valid `MONGODB_URI` (MongoDB Atlas with deployment server IP whitelisted), a strong random `JWT_SECRET` (≥ 32 chars), `CLIENT_ORIGIN`, `APP_BASE_URL`, and transactional SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`).
+2. **Build Static Frontend**: Run `npm run build` to emit all 8 unified MPA HTML entry points and split vendor bundles into `dist/` (compatible with Netlify via `netlify.toml` or GitHub Pages via `.github/workflows/deploy.yml`).
+3. **Start Backend API**: Run `npm run server` on your Node.js host (`PORT=5000` or platform-assigned port) and confirm `GET /api/health` reports `database: "connected"` and `databaseMode: "atlas"`.
+
+---
+
+## 11. Known Limitations
+
+- **Live SMTP Email Delivery Pending Credentials**: Email normalization, syntax validation, DNS MX checks, SHA-256 single-use verification tokens, expiry (`410`), replay protection (`400`), resend rate limiting (`429`), and unverified login blocking (`403`) are implemented and tested; real inbox delivery requires configuring live SMTP credentials in `.env` (unconfigured environments report `emailDelivery.configured: false` honestly without simulating delivery).
+- **Provider Directory Source**: `GET /api/providers` currently serves curated directory records from `src/data/mockData.js`; migrating to MongoDB `User` queries is recommended for full multi-tenant production scale.
+- **Attachments & Real-Time Updates**: Blueprint uploads are stored on local disk (`server/uploads/`); cloud object storage (S3/GCS) and WebSocket real-time notifications are recommended future enhancements.
+
+---
+
+## 12. Documentation
 
 - **[Documentation Index](docs/README.md)**
 - **[Academic Submission Package](submission/README.md)**
