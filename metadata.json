@@ -1,6 +1,0 @@
-{
-  "name": "CRAFTIQUE Lite",
-  "description": "A digital construction service platform connecting homeowners, builders, and construction professionals.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

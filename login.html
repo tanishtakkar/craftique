@@ -118,15 +118,15 @@
 
           <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 max-w-md text-[10px] font-mono text-[#a9a7a1]">
             <div class="space-y-1">
-              <span class="text-[#c8a46a] block font-bold">01 / HOME</span>
+              <span class="text-[#c8a46a] block font-bold tracking-[0.12em]">HOMEOWNERS</span>
               <span class="text-[#f1ede5]/90 text-[11px]">Direct Requests</span>
             </div>
             <div class="space-y-1 border-l border-white/10 pl-3">
-              <span class="text-[#c8a46a] block font-bold">02 / BUILDER</span>
-              <span class="text-[#f1ede5]/90 text-[11px]">Live Estimating</span>
+              <span class="text-[#c8a46a] block font-bold tracking-[0.12em]">BUILDERS</span>
+              <span class="text-[#f1ede5]/90 text-[11px]">Project Estimating</span>
             </div>
             <div class="space-y-1 border-l border-white/10 pl-3">
-              <span class="text-[#c8a46a] block font-bold">03 / STUDIO</span>
+              <span class="text-[#c8a46a] block font-bold tracking-[0.12em]">STUDIOS</span>
               <span class="text-[#f1ede5]/90 text-[11px]">Design Advisory</span>
             </div>
           </div>
@@ -167,6 +167,62 @@
           <form id="login-form" class="space-y-5" novalidate>
 
             <div id="login-feedback" class="hidden"></div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
+                  Select Account Role <span class="text-[#c8a46a]">*</span>
+                </label>
+                <span class="text-[10px] font-mono text-[#c8a46a]">WORKSPACE TYPE</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5" id="login-role-selection-group">
+                <label class="role-select-card relative flex flex-col p-3 border border-white/15 bg-[#121518] cursor-pointer select-none group rounded-xl">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <input type="radio" name="login_role" value="homeowner" checked class="w-3.5 h-3.5 text-[#c8a46a] accent-[#c8a46a] cursor-pointer" />
+                    <svg class="w-4 h-4 text-[#c8a46a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5" />
+                    </svg>
+                  </div>
+                  <span class="font-editorial text-sm font-medium text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors">HOMEOWNER</span>
+                </label>
+                <label class="role-select-card relative flex flex-col p-3 border border-white/15 bg-[#121518] cursor-pointer select-none group rounded-xl">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <input type="radio" name="login_role" value="builder" class="w-3.5 h-3.5 text-[#c8a46a] accent-[#c8a46a] cursor-pointer" />
+                    <svg class="w-4 h-4 text-[#a9a7a1] group-hover:text-[#c8a46a] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 15h16M5 15a7 7 0 0114 0M10 8V5h4v3M3 18h18" />
+                    </svg>
+                  </div>
+                  <span class="font-editorial text-sm font-medium text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors">BUILDER</span>
+                </label>
+                <label class="role-select-card relative flex flex-col p-3 border border-white/15 bg-[#121518] cursor-pointer select-none group rounded-xl">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <input type="radio" name="login_role" value="professional" class="w-3.5 h-3.5 text-[#c8a46a] accent-[#c8a46a] cursor-pointer" />
+                    <svg class="w-4 h-4 text-[#a9a7a1] group-hover:text-[#c8a46a] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a2 2 0 100 4 2 2 0 000-4zm0 4L6 20m6-12l6 12M7.5 15.5h9" />
+                    </svg>
+                  </div>
+                  <span class="font-editorial text-sm font-medium text-[#f1ede5] group-hover:text-[#c8a46a] transition-colors">PROFESSIONAL</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#121518] border border-white/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono text-[#c8a46a] uppercase tracking-wider font-bold">Quick Demo Credentials</span>
+                <span class="text-[9px] font-mono text-[#a9a7a1]/70">CLICK TO AUTOFILL</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-demo-role="homeowner" data-demo-email="amanjot@craftique.local" data-demo-pass="Password@123" class="px-2.5 py-1.5 rounded-lg bg-[#20252b] hover:bg-[#282e36] border border-white/10 hover:border-[#c8a46a]/40 text-[10px] font-mono text-[#f1ede5] uppercase tracking-wider transition-colors cursor-pointer">
+                  Homeowner
+                </button>
+                <button type="button" data-demo-role="builder" data-demo-email="vikram@apexstructural.local" data-demo-pass="Password@123" class="px-2.5 py-1.5 rounded-lg bg-[#20252b] hover:bg-[#282e36] border border-white/10 hover:border-[#c8a46a]/40 text-[10px] font-mono text-[#f1ede5] uppercase tracking-wider transition-colors cursor-pointer">
+                  Builder
+                </button>
+                <button type="button" data-demo-role="professional" data-demo-email="maya@architects.local" data-demo-pass="Password@123" class="px-2.5 py-1.5 rounded-lg bg-[#20252b] hover:bg-[#282e36] border border-white/10 hover:border-[#c8a46a]/40 text-[10px] font-mono text-[#f1ede5] uppercase tracking-wider transition-colors cursor-pointer">
+                  Professional
+                </button>
+              </div>
+            </div>
 
             <div class="space-y-2">
               <label for="login-email" class="block text-xs font-mono uppercase tracking-wider text-[#a9a7a1]">
@@ -262,6 +318,6 @@
     </div>
   </main>
 
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
